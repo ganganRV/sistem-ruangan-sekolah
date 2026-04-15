@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><%= title || 'Kalender Peminjaman' %></title>
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sage: {
+              50: '#f8faf7',
+              100: '#e8f1eb',
+              200: '#d1e6d9',
+              300: '#b8dac8',
+              400: '#9fcfb7',
+              500: '#86c4a6',
+              600: '#6ea98a',
+              700: '#568e6e',
+              800: '#3e7352',
+              900: '#265836'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dayjs/1.11.10/dayjs.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dayjs/1.11.10/plugin/localizedFormat.min.js"></script>
+  <script>
+    dayjs.extend(window.dayjs_plugin_localizedFormat);
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f9fbf8;
+    }
+    .calendar-event {
+      font-size: 0.7rem;
+      padding: 2px 4px;
+      margin: 1px 0;
+      border-radius: 3px;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+  <!-- Top Navigation -->
+  <header class="bg-white shadow-sm border-b border-sage-200 p-4">
+    <div class="container mx-auto flex justify-between items-center">
+      <h1 class="text-xl font-bold text-sage-800"><%= title %></h1>
+      <div class="flex space-x-2">
+        <a href="/calendar/day" class="px-3 py-1 text-sm bg-sage-100 text-sage-800 rounded-lg hover:bg-sage-200">Hari</a>
+        <a href="/calendar/week" class="px-3 py-1 text-sm bg-sage-100 text-sage-800 rounded-lg hover:bg-sage-200">Minggu</a>
+        <a href="/calendar/month" class="px-3 py-1 text-sm bg-sage-100 text-sage-800 rounded-lg hover:bg-sage-200">Bulan</a>
+        <a href="/" class="px-3 py-1 text-sm text-sage-600 hover:text-sage-800">← Kembali</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Flash Messages -->
+  <div class="container mx-auto p-4">
+    <% if (success && success.length) { %>
+      <div class="bg-green-50 border-l-4 border-green-500 text-green-700 p-4 mb-4 rounded-lg shadow-sm">
+        <%= success[0] %>
+      </div>
+    <% } %>
+    <% if (error && error.length) { %>
+      <div class="bg-red-50 border-l-4 border-red-500 text-red-700 p-4 mb-4 rounded-lg shadow-sm">
+        <%= error[0] %>
+      </div>
+    <% } %>
+    <% if (info && info.length) { %>
+      <div class="bg-blue-50 border-l-4 border-blue-500 text-blue-700 p-4 mb-4 rounded-lg shadow-sm">
+        <%= info[0] %>
+      </div>
+    <% } %>
+
+    <!-- Page Content -->
+    <%- body %>
+  </div>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<div class="flex justify-between items-center mb-6">
+  <span class="text-sage-600"><%= peminjaman.length %> permintaan menunggu</span>
+</div>
+
+<% if (peminjaman.length === 0) { %>
+  <div class="bg-white rounded-xl shadow-sm border border-sage-100 p-8 text-center">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto text-sage-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+    <h3 class="text-lg font-medium text-sage-800 mt-4">Tidak Ada Permintaan</h3>
+    <p class="text-sage-600 mt-2">Semua peminjaman telah diproses.</p>
+  </div>
+<% } else { %>
+  <div class="space-y-4">
+    <% peminjaman.forEach(p => { %>
+      <div class="bg-white rounded-xl shadow-sm border border-sage-100 p-6">
+        <div class="flex justify-between">
+          <div>
+            <h3 class="font-semibold text-sage-800"><%= p.nama_ruangan %></h3>
+            <p class="text-sage-600 text-sm"><%= p.pengaju %> (<%= p.unit %>)</p>
+          </div>
+          <span class="px-3 py-1 bg-yellow-100 text-yellow-800 text-xs font-medium rounded-full">
+            Menunggu
+          </span>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div>
+            <p class="text-sage-600">Tanggal</p>
+            <p class="font-medium"><%= p.tanggal %></p>
+          </div>
+          <div>
+            <p class="text-sage-600">Jam</p>
+            <p class="font-medium"><%= p.jam_mulai.substring(0, 5) %> - <%= p.jam_selesai.substring(0, 5) %></p>
+          </div>
+          <div>
+            <p class="text-sage-600">Keperluan</p>
+            <p class="font-medium"><%= p.keperluan %></p>
+          </div>
+        </div>
+
+        <div class="mt-6 flex space-x-3">
+          <form method="POST" action="/guru/approve/<%= p.id %>/setuju" style="display:inline;">
+            <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition text-sm"
+                    onclick="return confirm('Yakin ingin menyetujui peminjaman ini?')">Setujui</button>
+          </form>
+          <form method="POST" action="/guru/approve/<%= p.id %>/tolak" style="display:inline;">
+            <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition text-sm"
+                    onclick="return confirm('Yakin ingin menolak peminjaman ini?')">Tolak</button>
+          </form>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+<% } %>

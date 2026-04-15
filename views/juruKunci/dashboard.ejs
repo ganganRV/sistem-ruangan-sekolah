@@ -1,0 +1,91 @@
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+  <div class="bg-white p-6 rounded-xl shadow-sm border border-sage-100">
+    <div class="flex items-center">
+      <div class="bg-yellow-100 p-3 rounded-lg">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+      </div>
+      <div class="ml-4">
+        <p class="text-sage-600 text-sm">Belum Diambil</p>
+        <p class="text-2xl font-bold text-sage-800"><%= stats.belum_ambil %></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white p-6 rounded-xl shadow-sm border border-sage-100">
+    <div class="flex items-center">
+      <div class="bg-blue-100 p-3 rounded-lg">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-6 8h10M8 21h8a2 2 0 002-2V7a2 2 0 00-2-2H8a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+      </div>
+      <div class="ml-4">
+        <p class="text-sage-600 text-sm">Sedang Dipinjam</p>
+        <p class="text-2xl font-bold text-sage-800"><%= stats.sedang_dipinjam %></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white p-6 rounded-xl shadow-sm border border-sage-100">
+    <div class="flex items-center">
+      <div class="bg-green-100 p-3 rounded-lg">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <div class="ml-4">
+        <p class="text-sage-600 text-sm">Sudah Dikembalikan</p>
+        <p class="text-2xl font-bold text-sage-800"><%= stats.sudah_kembali %></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm border border-sage-100 overflow-hidden">
+  <div class="p-4 border-b border-sage-100">
+    <h3 class="font-semibold text-sage-800">Peminjaman Terbaru</h3>
+  </div>
+  <% if (recent.length === 0) { %>
+    <div class="p-8 text-center text-sage-500">
+      <p>Tidak ada peminjaman yang perlu ditangani.</p>
+    </div>
+  <% } else { %>
+    <table class="min-w-full divide-y divide-sage-100">
+      <thead class="bg-sage-50">
+        <tr>
+          <th class="px-6 py-3 text-left text-xs font-medium text-sage-500 uppercase tracking-wider">Pengaju</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-sage-500 uppercase tracking-wider">Ruangan</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-sage-500 uppercase tracking-wider">Tanggal</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-sage-500 uppercase tracking-wider">Status Kunci</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-sage-100">
+        <% recent.forEach(p => { %>
+          <tr>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <div class="text-sm font-medium text-sage-800"><%= p.pengaju %></div>
+              <div class="text-xs text-sage-600"><%= p.unit %></div>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-sage-600"><%= p.nama_ruangan %></td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-sage-600"><%= p.tanggal %> <%= p.jam_mulai.substring(0, 5) %> - <%= p.jam_selesai.substring(0, 5) %></td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full
+                <% if (p.status_kunci === 'belum_diambil') { %> bg-yellow-100 text-yellow-800 <% } %>
+                <% if (p.status_kunci === 'dipinjam') { %> bg-blue-100 text-blue-800 <% } %>
+                <% if (p.status_kunci === 'dikembalikan') { %> bg-green-100 text-green-800 <% } %>">
+                <%= p.status_kunci.replace('_', ' ') %>
+              </span>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
+
+<div class="mt-6 text-center">
+  <a href="/juru-kunci/kunci" class="bg-sage-600 text-white py-2 px-6 rounded-lg hover:bg-sage-700 transition">
+    Kelola Semua Kunci
+  </a>
+</div>

@@ -1,0 +1,43 @@
+<%- include('../partials/dayjs-script') %>
+
+<div class="bg-white rounded-xl shadow-sm border border-sage-100 overflow-hidden">
+  <div class="p-4 border-b border-sage-100">
+    <h2 class="text-lg font-semibold text-sage-800"><%= dayjs(month + '-01').format('MMMM YYYY') %></h2>
+  </div>
+
+  <div class="p-4">
+    <div class="grid grid-cols-7 gap-1 mb-2">
+      <div class="p-2 text-center text-xs font-medium text-sage-500">Min</div>
+      <div class="p-2 text-center text-xs font-medium text-sage-500">Sen</div>
+      <div class="p-2 text-center text-xs font-medium text-sage-500">Sel</div>
+      <div class="p-2 text-center text-xs font-medium text-sage-500">Rab</div>
+      <div class="p-2 text-center text-xs font-medium text-sage-500">Kam</div>
+      <div class="p-2 text-center text-xs font-medium text-sage-500">Jum</div>
+      <div class="p-2 text-center text-xs font-medium text-sage-500">Sab</div>
+    </div>
+
+    <% weeks.forEach(week => { %>
+      <div class="grid grid-cols-7 gap-1">
+        <% week.forEach(dayObj => { %>
+          <div class="border border-sage-200 rounded-lg min-h-24
+            <% if (!dayObj.isCurrentMonth) { %> bg-sage-50 text-sage-400 <% } else { %> bg-white <% } %>">
+            <div class="p-1 text-right text-sm font-medium">
+              <%= dayjs(dayObj.date).format('D') %>
+            </div>
+            <div class="p-1 space-y-1">
+              <% peminjaman.filter(p => p.tanggal === dayObj.date).slice(0, 3).forEach(p => { %>
+                <div class="calendar-event bg-green-100 text-green-800 border-l-2 border-green-500">
+                  <%= p.jam_mulai.substring(0, 5) %> - <%= p.jam_selesai.substring(0, 5) %> <%= p.nama_ruangan %>
+                </div>
+              <% }) %>
+              <% const extraCount = peminjaman.filter(p => p.tanggal === dayObj.date).length - 3 %>
+              <% if (extraCount > 0) { %>
+                <div class="text-xs text-sage-500 px-1">+<%= extraCount %> lagi</div>
+              <% } %>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% }) %>
+  </div>
+</div>

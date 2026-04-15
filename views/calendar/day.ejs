@@ -1,0 +1,35 @@
+<%- include('../partials/dayjs-script') %>
+
+<div class="bg-white rounded-xl shadow-sm border border-sage-100 overflow-hidden">
+  <div class="p-4 border-b border-sage-100">
+    <h2 class="text-lg font-semibold text-sage-800"><%= dayjs(date).format('dddd, DD MMMM YYYY') %></h2>
+  </div>
+
+  <div class="p-4">
+    <% if (peminjaman.length === 0) { %>
+      <div class="text-center py-12 text-sage-500">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-6 8h10M8 21h8a2 2 0 002-2V7a2 2 0 00-2-2H8a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        <p>Tidak ada jadwal pada tanggal ini.</p>
+      </div>
+    <% } else { %>
+      <div class="space-y-2">
+        <% peminjaman.forEach(p => { %>
+          <div class="p-3 border border-sage-200 rounded-lg bg-sage-50">
+            <div class="flex justify-between">
+              <div>
+                <h3 class="font-medium text-sage-800"><%= p.nama_ruangan %></h3>
+                <p class="text-sm text-sage-600"><%= p.pengaju %> (<%= p.unit %>)</p>
+              </div>
+              <span class="text-xs px-2 py-1 bg-green-100 text-green-800 rounded-full">
+                <%= p.jam_mulai.substring(0, 5) %> - <%= p.jam_selesai.substring(0, 5) %>
+              </span>
+            </div>
+            <p class="text-sm text-sage-700 mt-2"><%= p.keperluan %></p>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</div>

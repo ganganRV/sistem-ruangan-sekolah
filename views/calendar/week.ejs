@@ -1,0 +1,26 @@
+<%- include('../partials/dayjs-script') %>
+
+<div class="bg-white rounded-xl shadow-sm border border-sage-100 overflow-hidden">
+  <div class="p-4 border-b border-sage-100">
+    <h2 class="text-lg font-semibold text-sage-800">
+      Minggu <%= dayjs(startOfWeek).format('DD MMM') %> - <%= dayjs(endOfWeek).format('DD MMM YYYY') %>
+    </h2>
+  </div>
+
+  <div class="grid grid-cols-7 gap-1 p-4">
+    <% days.forEach(day => { %>
+      <div class="border border-sage-200 rounded-lg min-h-40">
+        <div class="p-2 bg-sage-100 text-center text-sm font-medium">
+          <%= dayjs(day).format('ddd, DD MMM') %>
+        </div>
+        <div class="p-1 space-y-1">
+          <% peminjaman.filter(p => p.tanggal === day).forEach(p => { %>
+            <div class="calendar-event bg-green-100 text-green-800 border-l-2 border-green-500">
+              <%= p.jam_mulai.substring(0, 5) %> - <%= p.jam_selesai.substring(0, 5) %> <%= p.nama_ruangan %>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</div>

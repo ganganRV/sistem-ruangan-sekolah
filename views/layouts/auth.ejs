@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><%= title || 'Sistem Peminjaman Ruangan' %></title>
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sage: {
+              50: '#f8faf7',
+              100: '#e8f1eb',
+              200: '#d1e6d9',
+              300: '#b8dac8',
+              400: '#9fcfb7',
+              500: '#86c4a6',
+              600: '#6ea98a',
+              700: '#568e6e',
+              800: '#3e7352',
+              900: '#265836'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f9fbf8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center bg-sage-50">
+  <div class="w-full max-w-md">
+    <!-- Flash Messages -->
+    <% if (success && success.length) { %>
+      <div class="bg-green-50 border-l-4 border-green-500 text-green-700 p-4 mb-4 rounded-lg shadow-sm">
+        <%= success[0] %>
+      </div>
+    <% } %>
+    <% if (info && info.length) { %>
+      <div class="bg-blue-50 border-l-4 border-blue-500 text-blue-700 p-4 mb-4 rounded-lg shadow-sm">
+        <%= info[0] %>
+      </div>
+    <% } %>
+
+    <!-- Page Content -->
+    <%- body %>
+  </div>
+</body>
+</html>
